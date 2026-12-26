@@ -17,6 +17,12 @@ a{color:inherit;text-decoration:none}
 .eyebrow{display:block;color:var(--vio);font:9px/1.8 'Martian Mono',monospace;letter-spacing:.15em}
 h1{font-size:clamp(64px,11vw,132px);line-height:.92;letter-spacing:-.075em;font-weight:650;margin:20px 0 22px}
 .page-heading>p{font-size:17px;line-height:1.6;color:var(--mut);max-width:42ch;margin:0}
+.mod-search{display:grid;gap:10px;max-width:480px;padding:24px 0 8px}
+.mod-search label{font:9px 'Martian Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.mod-search input{width:100%;min-height:48px;padding:0 15px;border:1px solid var(--line);border-radius:7px;background:rgba(243,239,228,.04);color:var(--ink);font:14px Inter,sans-serif;outline:none;transition:border-color .2s,background .2s}
+.mod-search input::placeholder{color:var(--dim)}
+.mod-search input:focus{border-color:var(--vio);background:rgba(201,184,255,.06)}
+.mod-card[hidden]{display:none}
 .mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 42px;padding-top:14px}
 .mod-card{min-width:0;padding:28px 8px 30px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .25s}
 .mod-card:hover{padding-left:10px;background:rgba(243,239,228,.025)}

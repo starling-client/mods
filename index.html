@@ -9,11 +9,16 @@ layout: default
     <p>Community-built additions for Starling, collected in one place.</p>
   </header>
 
+  <div class="mod-search">
+    <label for="mod-search">Search mods</label>
+    <input id="mod-search" type="search" placeholder="Search by name or description" autocomplete="off">
+  </div>
+
   <section class="mod-grid" aria-label="Available mods">
     {% assign mods = site.mods | sort: "name" %}
 
     {% for mod in mods %}
-      <article class="mod-card">
+      <article class="mod-card" data-search="{{ mod.name }} {{ mod.summary | strip | escape }}">
         <a class="card-title" href="{{ mod.url | relative_url }}">
           {% if mod.icon %}
             <img
@@ -36,4 +41,17 @@ layout: default
       <p>No mods available yet.</p>
     {% endfor %}
   </section>
+
+  <script>
+    const searchInput = document.querySelector("#mod-search");
+    const modCards = document.querySelectorAll(".mod-card");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+
+      modCards.forEach((card) => {
+        card.hidden = !card.dataset.search.toLowerCase().includes(query);
+      });
+    });
+  </script>
 </main>
