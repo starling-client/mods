@@ -18,7 +18,7 @@ screenshot:
   - "https://static.adamiskandar.com/images/examplemod/in-game1.png"
   - "https://static.adamiskandar.com/images/examplemod/in-game2.png"
 
-download: "https://github.com/aiadam36/examplemod/releases"
+download: "https://github.com/aiadam36/examplemod/releases/latest"
 ---
 
 This seems to be the first ever mod here, well if only it wasn't for reference
