@@ -45,13 +45,25 @@ layout: default
   <script>
     const searchInput = document.querySelector("#mod-search");
     const modCards = document.querySelectorAll(".mod-card");
+    const url = new URL(window.location.href);
+    searchInput.value = url.searchParams.get("q") ?? "";
 
     searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
+      const value = searchInput.value.trim();
+      const query = value.toLowerCase();
 
       modCards.forEach((card) => {
         card.hidden = !card.dataset.search.toLowerCase().includes(query);
       });
+
+      if (value) {
+        url.searchParams.set("q", value);
+      } else {
+        url.searchParams.delete("q");
+      }
+      window.history.replaceState({}, "", url);
     });
+
+    searchInput.dispatchEvent(new Event("input"));
   </script>
 </main>
