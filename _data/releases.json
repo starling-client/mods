@@ -1,4 +1,14 @@
 {
+  "auto-lunge": {
+    "asset": "auto_lunge.smod",
+    "download_url": "https://github.com/Christianzz4603/Auto-Lunge-/releases/download/0.1.0/auto_lunge.smod",
+    "name": "Auto Lunge",
+    "published_at": "2026-12-26T09:40:20Z",
+    "sha256": "280d619eb8d3303fa9179448829f2c9d77c5bcc07a5b9dd92e0ed11fa88f66a4",
+    "size": 8527,
+    "tag": "0.1.0",
+    "version": "0.1.0"
+  },
   "durability-ping": {
     "asset": "durability_ping-1.0.0.smod",
     "download_url": "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod",
