@@ -2,6 +2,9 @@
 layout: default
 ---
 
+{% assign mod_id = page.path | split: "/" | last | remove: ".md" %}
+{% assign release = site.data.releases[mod_id] %}
+
 <main class="wrap mod-detail">
 <article>
 
@@ -9,17 +12,23 @@ layout: default
 
   <header class="detail-heading">
 
+    {% if page.icon %}
     <img
       src="{{ page.icon | relative_url }}"
       alt="{{ page.name }} icon"
+      onerror="this.remove()"
     >
+    {% endif %}
 
     <div>
       <h1>{{ page.name }}</h1>
-      <p>{{ page.description | strip }}</p>
     </div>
 
   </header>
+
+  {% if page.image %}
+    <img class="mod-banner" src="{{ page.image | relative_url }}" alt="">
+  {% endif %}
 
   <section class="detail-section">
 
@@ -29,11 +38,24 @@ layout: default
       <dt>Author</dt>
       <dd>{{ page.author }}</dd>
 
+      {% if release.version or page.version %}
+        <dt>Version</dt>
+        <dd>{{ release.version | default: page.version }}</dd>
+      {% endif %}
+
       <dt>License</dt>
       <dd>{{ page.license }}</dd>
 
+      {% if page.min_client %}
+        <dt>Made for</dt>
+        <dd>Starling {{ page.min_client }} and later</dd>
+      {% endif %}
+
       <dt>Type</dt>
       <dd>{{ page.type }}</dd>
+
+      <dt>Status</dt>
+      <dd>{% if page.verified %}Verified{% else %}Not reviewed{% endif %}</dd>
     </dl>
 
   </section>
@@ -61,8 +83,6 @@ layout: default
 
     <h2>Links</h2>
 
-    {% assign mod_id = page.path | split: "/" | last | remove: ".md" %}
-    {% assign release = site.data.releases[mod_id] %}
     {% assign download_url = page.download %}
     {% if release.download_url %}
       {% assign download_url = release.download_url %}
