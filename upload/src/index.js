@@ -866,8 +866,8 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
         <label class="field"><span>Version</span><input type="text" name="version" maxlength="24" autocomplete="off"></label>
         <label class="field"><span>License</span><input type="text" name="license" maxlength="40" autocomplete="off"></label>
         <label class="field"><span>Made for</span><input type="text" name="min_client" maxlength="24" autocomplete="off"></label>
-        <label class="field"><span>Description</span><textarea name="description" rows="3" maxlength="400"></textarea></label>
-        <p class="fileinfo" style="margin:2px 0 0">Filled in from the package. Change anything that is wrong, or type what the package left out.</p>
+        <label class="field"><span>Description</span><textarea name="description" rows="4" maxlength="400"></textarea></label>
+        <p class="fileinfo" style="margin:6px 0 0">Filled in from the package. Change anything that is wrong, or type what the package left out.</p>
       </div>
       <label class="field"><span>Source</span><input type="text" name="source" placeholder="https://github.com/you/your-mod" autocomplete="off"></label>
       <p class="fileinfo only-file" style="margin:-4px 0 0">Where this same file is published: a repository, or a link straight to the .smod. With an address, the file is checked against it and later versions are picked up on their own. Without one, the site keeps the file itself, up to 25 MB, and a new version only arrives when you upload it here.</p>
@@ -1021,6 +1021,11 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
     $('#form').dataset.mode = next;
     $('#mode-file').classList.toggle('on', next === 'file');
     $('#mode-repo').classList.toggle('on', next === 'repo');
+    if (next === 'repo') $('#meta-fields').hidden = true;
+    else {
+      var chosen = $('#file').files && $('#file').files[0];
+      if (chosen) fillMeta(chosen);
+    }
     showErrors($('#errors'), []);
   }
   $('#mode-file').addEventListener('click', function(){ setMode('file'); });
