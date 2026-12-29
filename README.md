@@ -37,6 +37,8 @@ In the root of the package, next to `sunrise-mod.toml`:
 | `source` | Where this same file is published. |
 | `min_client` | The oldest Starling it runs on, such as `0.9.3`. |
 
+`id` and `version` are required. The rest can be left out: the form fills in what the package carries and the uploader types the rest, and nothing is refused for a missing `author`, `license`, `source` or `min_client`.
+
 Optional: `name`, `description`, `icon`, used on the page when the mod has none.
 
 `source` is either a GitHub repository, where the latest release is taken, or a

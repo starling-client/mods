@@ -44,7 +44,15 @@ async function submit(request, env, ctx) {
   }
 
   const query = new URL(request.url).searchParams;
-  const fields = { source: text(query.get("source")) };
+  const fields = {
+    source: text(query.get("source")),
+    name: text(query.get("name")),
+    author: text(query.get("author")),
+    version: text(query.get("version")),
+    license: text(query.get("license")),
+    min_client: text(query.get("min_client")),
+    description: text(query.get("description")),
+  };
 
   const declared = Number(request.headers.get("content-length") || 0);
   if (declared > MAX_UPLOAD) {
@@ -181,7 +189,15 @@ async function repo(request, env, ctx) {
   }
 
   const query = new URL(request.url).searchParams;
-  const fields = { source: text(query.get("source")) };
+  const fields = {
+    source: text(query.get("source")),
+    name: text(query.get("name")),
+    author: text(query.get("author")),
+    version: text(query.get("version")),
+    license: text(query.get("license")),
+    min_client: text(query.get("min_client")),
+    description: text(query.get("description")),
+  };
 
   if (!/^https:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s#?]+\/?$/.test(fields.source)) {
     return json({ ok: false, reasons: ["Paste the address of the repository, like https://github.com/you/your-mod."] }, 422);
@@ -227,21 +243,20 @@ async function finish(uploaded, published, source, bytes, fields, env) {
   if (reasons.length) return fail(reasons);
 
   const id = text(meta.id) || text(manifest.id);
-  const version = text(meta.version) || text(manifest.version);
-  const author = text(meta.author) || text(manifest.authors);
-  const license = text(meta.license) || text(manifest.license);
-  const minClient = text(meta.min_client);
-  const name = text(meta.name) || text(manifest.name) || id;
-  const description = text(meta.description) || text(manifest.description);
+  const version = fields.version || text(meta.version) || text(manifest.version);
+  const author = fields.author || text(meta.author) || text(manifest.authors);
+  const license = fields.license || text(meta.license) || text(manifest.license);
+  const minClient = fields.min_client || text(meta.min_client);
+  const name = fields.name || text(meta.name) || text(manifest.name) || id;
+  const description = fields.description || text(meta.description) || text(manifest.description);
 
   if (uploaded.meta) {
-    for (const field of ["id", "version", "author", "license", "source", "min_client"]) {
+    for (const field of ["id", "version"]) {
       if (!text(meta[field])) reasons.push(`${META} has no "${field}".`);
     }
   }
   if (!id) reasons.push(`${MANIFEST} has no id.`);
   if (!version) reasons.push(`${MANIFEST} has no version.`);
-  if (!license) reasons.push("The package has no license.");
   if (!source && uploaded.size > MAX_STORED) {
     reasons.push("Without an address to check against, the site has to keep the file itself, and that only goes up to 25 MB. Add the address where this file is published.");
   }
@@ -845,6 +860,15 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
           <span class="fileinfo" id="fileinfo">No file chosen</span>
         </div>
       </div>
+      <div id="meta-fields" hidden>
+        <label class="field"><span>Mod name</span><input type="text" name="name" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span>Author</span><input type="text" name="author" maxlength="32" autocomplete="off"></label>
+        <label class="field"><span>Version</span><input type="text" name="version" maxlength="24" autocomplete="off"></label>
+        <label class="field"><span>License</span><input type="text" name="license" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span>Made for</span><input type="text" name="min_client" maxlength="24" autocomplete="off"></label>
+        <label class="field"><span>Description</span><textarea name="description" rows="3" maxlength="400"></textarea></label>
+        <p class="fileinfo" style="margin:2px 0 0">Filled in from the package. Change anything that is wrong, or type what the package left out.</p>
+      </div>
       <label class="field"><span>Source</span><input type="text" name="source" placeholder="https://github.com/you/your-mod" autocomplete="off"></label>
       <p class="fileinfo only-file" style="margin:-4px 0 0">Where this same file is published: a repository, or a link straight to the .smod. With an address, the file is checked against it and later versions are picked up on their own. Without one, the site keeps the file itself, up to 25 MB, and a new version only arrives when you upload it here.</p>
       <p class="fileinfo only-repo" style="margin:-4px 0 0">The repository above is read for its latest release: no file to upload, and every new release is picked up on its own.</p>
@@ -871,7 +895,7 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
       <div><button class="btn primary" id="publish" type="submit" style="width:100%">Publish</button></div>
       <ul class="rules">
         <li>The file has to be a real .smod: a zip with sunrise-mod.toml at its root.</li>
-        <li>Up to 45 MB. The id, the version, the author and the license come from that file.</li>
+        <li>Up to 45 MB. The id comes from that file; the rest is filled in from it, and you can change anything before publishing.</li>
         <li>The address has to answer, and the file there has to be this one exactly.</li>
         <li>mod-meta.json inside the package is optional. When it is there, it wins and has to agree with sunrise-mod.toml.</li>
       </ul>
@@ -1002,9 +1026,101 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
   $('#mode-file').addEventListener('click', function(){ setMode('file'); });
   $('#mode-repo').addEventListener('click', function(){ setMode('repo'); });
 
+  function inflate(bytes){
+    if (!('DecompressionStream' in window)) return Promise.reject(new Error('no inflate'));
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).arrayBuffer().then(function(buf){ return new Uint8Array(buf); });
+  }
+
+  function zipIndex(buffer){
+    var view = new DataView(buffer);
+    var u8 = new Uint8Array(buffer);
+    var end = -1;
+    for (var i = u8.length - 22; i >= 0 && i > u8.length - 66000; i -= 1){
+      if (view.getUint32(i, true) === 0x06054b50){ end = i; break; }
+    }
+    if (end < 0) throw new Error('not a zip');
+    var count = view.getUint16(end + 10, true);
+    var at = view.getUint32(end + 16, true);
+    var found = {};
+    for (var n = 0; n < count; n += 1){
+      if (view.getUint32(at, true) !== 0x02014b50) break;
+      var method = view.getUint16(at + 10, true);
+      var packed = view.getUint32(at + 20, true);
+      var nameLen = view.getUint16(at + 28, true);
+      var extraLen = view.getUint16(at + 30, true);
+      var commentLen = view.getUint16(at + 32, true);
+      var local = view.getUint32(at + 42, true);
+      var name = new TextDecoder().decode(u8.subarray(at + 46, at + 46 + nameLen));
+      found[name] = { method: method, packed: packed, local: local };
+      at += 46 + nameLen + extraLen + commentLen;
+    }
+    return found;
+  }
+
+  function zipRead(buffer, entry){
+    if (!entry) return Promise.resolve(null);
+    var view = new DataView(buffer);
+    var u8 = new Uint8Array(buffer);
+    var nameLen = view.getUint16(entry.local + 26, true);
+    var extraLen = view.getUint16(entry.local + 28, true);
+    var from = entry.local + 30 + nameLen + extraLen;
+    var bytes = u8.subarray(from, from + entry.packed);
+    return entry.method === 0 ? Promise.resolve(bytes) : inflate(bytes);
+  }
+
+  function tomlValue(text, key){
+    var lines = text.split(String.fromCharCode(10));
+    for (var i = 0; i < lines.length; i += 1){
+      var line = lines[i];
+      var at = line.indexOf('=');
+      if (at === -1) continue;
+      if (line.slice(0, at).trim() !== key) continue;
+      var value = line.slice(at + 1).trim();
+      if (value.charAt(0) === '"'){
+        var close = value.indexOf('"', 1);
+        if (close > 0) return value.slice(1, close);
+      }
+      if (value.charAt(0) === '['){
+        var quoted = value.match(/"([^"]*)"/);
+        if (quoted) return quoted[1];
+      }
+    }
+    return '';
+  }
+
+  function fillMeta(f){
+    var block = $('#meta-fields');
+    if (!f){ block.hidden = true; return; }
+    f.arrayBuffer().then(function(buffer){
+      var entries;
+      try { entries = zipIndex(buffer); } catch (error) { block.hidden = false; return; }
+      return Promise.all([
+        zipRead(buffer, entries['mod-meta.json']),
+        zipRead(buffer, entries['sunrise-mod.toml'])
+      ]).then(function(parts){
+        var meta = {};
+        try { meta = parts[0] ? JSON.parse(new TextDecoder().decode(parts[0])) : {}; } catch (error) { meta = {}; }
+        var toml = parts[1] ? new TextDecoder().decode(parts[1]) : '';
+        var pick = function(key){ return (meta[key] || tomlValue(toml, key) || '').trim(); };
+        var fields = {
+          name: pick('name'), author: pick('author') || pick('authors'),
+          version: pick('version'), license: pick('license'),
+          min_client: pick('min_client'), description: pick('description')
+        };
+        Object.keys(fields).forEach(function(key){
+          var input = block.querySelector('[name=' + key + ']');
+          if (input) input.value = fields[key];
+        });
+        block.hidden = false;
+      });
+    }).catch(function(){ block.hidden = false; });
+  }
+
   $('#file').addEventListener('change', function(){
     var f = this.files && this.files[0];
     $('#fileinfo').textContent = f ? f.name + ' · ' + fmtSize(f.size) : 'No file chosen';
+    fillMeta(f);
   });
 
   $('#banner').addEventListener('change', function(){
@@ -1113,6 +1229,12 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
     var query = new URLSearchParams();
     var source = (fields.get('source') || '').trim();
     if (source) query.set('source', source);
+    if (mode === 'file'){
+      ['name', 'author', 'version', 'license', 'min_client', 'description'].forEach(function(key){
+        var value = (fields.get(key) || '').toString().trim();
+        if (value) query.set(key, value);
+      });
+    }
 
     btn.disabled = true;
     btn.textContent = mode === 'repo' ? 'Reading the release…' : 'Uploading…';
@@ -1134,6 +1256,7 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
         banner = null;
         shots = [];
         $('#fileinfo').textContent = 'No file chosen';
+        $('#meta-fields').hidden = true;
         $('#bannerinfo').textContent = 'Optional. Cropped to 1200×400 for you.';
         $('#bannerpreview').hidden = true;
         $('#shotpreviews').textContent = '';

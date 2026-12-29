@@ -28,7 +28,9 @@ else and deploy again; the address follows the name.
 
 Open that address in a browser. You should see the form: a large "Mods"
 heading, a short note about what gets checked, two tabs for uploading a file or
-pasting a repository, and a Publish button at the bottom. If you get a 404, the
+pasting a repository, and a Publish button at the bottom. With no file chosen
+there is nothing to fill in yet beyond the file, the address, the banner and
+the pictures. If you get a 404, the
 deploy went to a different Cloudflare account than the one you expected; run
 `wrangler whoami` and deploy again with the account you want.
 
@@ -57,10 +59,14 @@ home page reads.
 
 ## Trying it
 
-Take any `.smod`, open the form, pick the file, and give it a banner. Press
-Publish. You should see "Published" with the mod's name and version, and its
-card should appear under "In the index" on the same page, with the banner and a
-Download button.
+Take any `.smod`, open the form, pick the file, and give it a banner. The
+moment the file is in, the fields under it fill in with the name, author,
+version, license, what it is made for and the description written inside the
+package, so you can see what is about to be listed before you send it. Change
+anything that is wrong, and type in anything the package left out; the file
+itself is never touched. Press Publish. You should see "Published" with the
+mod's name and version, and its card should appear under "In the index" on the
+same page, with the banner and a Download button.
 
 Then look at the Actions tab. Within a minute or two there is a run called
 "Update release links". When it finishes, the mod has a page at `/mods/<id>/`
@@ -73,7 +79,8 @@ run the workflow again and they are picked up.
 A package over 45 MB, a file that is not a zip with `sunrise-mod.toml` at its
 root, a `mod-meta.json` that disagrees with the manifest, an address that does
 not serve exactly the uploaded bytes, and more than ten uploads an hour from one
-address. Each one comes back with a sentence saying which of these it hit.
+address. A missing license is not one of them: if the package has none, the mod
+is listed without one unless the uploader types it in. Each one comes back with a sentence saying which of these it hit.
 
 A mod that publishes nowhere yet can still be listed. The form keeps the
 package itself, up to 25 MB, and a new version only arrives when it is uploaded

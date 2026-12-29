@@ -4,13 +4,23 @@ A Cloudflare Worker that takes a `.smod` and keeps it only when it can be
 checked. It reads `mod-meta.json` and `sunrise-mod.toml` inside the package,
 fetches the address the package names, and keeps the upload only when the file
 there is byte for byte the same. `mod-meta.json` is optional: without it the
-values come from `sunrise-mod.toml`. The package itself is
+values come from `sunrise-mod.toml` and from the form. The package itself is
 never rewritten.
 
 A mod that publishes nowhere yet can still be listed. The form has a second
 path for that: paste the repository, and the worker reads its latest release.
 When neither a file nor a repository is given, the worker keeps the package
 itself, up to 25 MB, and a new version arrives only with a new upload.
+
+## What the form asks for
+
+Only what the package cannot tell it: the file, where that same file is
+published, the banner and the screenshots. The metadata fields (name, author,
+version, license, what it is made for, description) stay hidden until a file is
+chosen. Then they appear filled in from the package, and the uploader can
+correct or complete them: anything the package leaves out is empty and typed by
+hand. Changing them never touches the package, and a field left empty simply
+stays empty on the site.
 
 Accepted mods wait in Workers KV until the index workflow picks them up.
 
@@ -35,9 +45,11 @@ The form is at the address it prints. `wrangler dev` keeps KV on disk.
 - `GET /` the form.
 - `POST /submit?source=` the `.smod` itself as the body, so a large package is
   read as a stream and never held in memory. 45 MB is the cap. The name, the
-  author, the version, the license and what it is made for all come out of the
-  package; the only thing the form adds is where the file is published, and
-  that is optional.
+  author, the version, the license, what it is made for and the description all
+  come out of the package. Any of them the uploader changed by hand travels in
+  the query (`name`, `author`, `version`, `license`, `min_client`,
+  `description`) and wins over the package; where the file is published
+  (`source`) is optional.
 - `POST /repo?source=` a repository instead of a file: the latest release is
   read and its `.smod` is checked.
 - `POST /images` the banner and screenshots, after the mod is accepted, with its
