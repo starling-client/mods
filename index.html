@@ -32,23 +32,31 @@ layout: default
 
     {% for mod in mods %}
       <article class="mod-card" data-search="{{ mod.name }} {{ mod.summary | strip | escape }}" data-author="{{ mod.author | escape }}">
+        {% if mod.image %}
+          <img class="card-banner" src="{{ mod.image | relative_url }}" alt="" loading="lazy">
+        {% endif %}
         <a class="card-title" href="{{ mod.url | relative_url }}">
-          {% if mod.icon %}
+          {% if mod.icon and mod.image == blank %}
             <img
               src="{{ mod.icon | relative_url }}"
               alt=""
               width="48"
               height="48"
               loading="lazy"
+              onerror="this.remove()"
             >
           {% endif %}
 
           <h2>{{ mod.name }}</h2>
         </a>
 
-        <p class="card-description">{{ mod.summary | strip }}</p>
+        {% assign card_summary = mod.summary | strip %}
+        {% if card_summary != "" %}
+        <p class="card-description">{{ card_summary }}</p>
+        {% endif %}
 
         <span class="card-author">by {{ mod.author }}</span>
+        {% if mod.verified %}<span class="card-verified">Verified</span>{% endif %}
       </article>
     {% else %}
       <p>No mods available yet.</p>
