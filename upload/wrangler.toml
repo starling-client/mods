@@ -1,0 +1,11 @@
+name = "smod-upload"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_REPO = "starling-client/mods"
+
+# Run `wrangler kv namespace create SUBMISSIONS` and put the id it prints here.
+[[kv_namespaces]]
+binding = "SUBMISSIONS"
+id = "PUT_THE_NAMESPACE_ID_HERE"

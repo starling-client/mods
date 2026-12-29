@@ -51,6 +51,7 @@ defaults:
 exclude:
   - README.md
   - _mods/examplemod.md
+  - upload
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/
