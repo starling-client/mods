@@ -4,7 +4,7 @@ A Cloudflare Worker that takes a `.smod` and keeps it only when it can be
 checked. It reads `mod-meta.json` and `sunrise-mod.toml` inside the package,
 fetches the address the package names, and keeps the upload only when the file
 there is byte for byte the same. `mod-meta.json` is optional: without it the
-values come from `sunrise-mod.toml` and from the form. The package itself is
+values come from `sunrise-mod.toml`. The package itself is
 never rewritten.
 
 A mod that publishes nowhere yet can still be listed. The form has a second
