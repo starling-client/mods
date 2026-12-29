@@ -44,13 +44,7 @@ async function submit(request, env, ctx) {
   }
 
   const query = new URL(request.url).searchParams;
-  const fields = {
-    name: text(query.get("name")),
-    author: text(query.get("author")),
-    description: text(query.get("description")),
-    source: text(query.get("source")),
-    min_client: text(query.get("min_client")),
-  };
+  const fields = { source: text(query.get("source")) };
 
   const declared = Number(request.headers.get("content-length") || 0);
   if (declared > MAX_UPLOAD) {
@@ -187,13 +181,7 @@ async function repo(request, env, ctx) {
   }
 
   const query = new URL(request.url).searchParams;
-  const fields = {
-    name: text(query.get("name")),
-    author: text(query.get("author")),
-    description: text(query.get("description")),
-    source: text(query.get("source")),
-    min_client: text(query.get("min_client")),
-  };
+  const fields = { source: text(query.get("source")) };
 
   if (!/^https:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s#?]+\/?$/.test(fields.source)) {
     return json({ ok: false, reasons: ["Paste the address of the repository, like https://github.com/you/your-mod."] }, 422);
@@ -240,10 +228,10 @@ async function finish(uploaded, published, source, bytes, fields, env) {
 
   const id = text(meta.id) || text(manifest.id);
   const version = text(meta.version) || text(manifest.version);
-  const author = text(meta.author) || fields.author || text(manifest.authors);
+  const author = text(meta.author) || text(manifest.authors);
   const license = text(meta.license) || text(manifest.license);
-  const minClient = text(meta.min_client) || fields.min_client;
-  const name = fields.name || text(meta.name) || text(manifest.name) || id;
+  const minClient = text(meta.min_client);
+  const name = text(meta.name) || text(manifest.name) || id;
   const description = text(meta.description) || text(manifest.description);
 
   if (uploaded.meta) {
@@ -849,8 +837,6 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
     </div>
 
     <form id="form" data-mode="file">
-      <label class="field"><span>Mod name</span><input type="text" name="name" maxlength="40" placeholder="LetMeAFK" autocomplete="off"></label>
-      <label class="field"><span>Author</span><input type="text" name="author" maxlength="32" placeholder="SkyeSlav" autocomplete="off"></label>
       <div class="field only-file">
         <span>Mod file</span>
         <div class="filewrap">
@@ -862,7 +848,6 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
       <label class="field"><span>Source</span><input type="text" name="source" placeholder="https://github.com/you/your-mod" autocomplete="off"></label>
       <p class="fileinfo only-file" style="margin:-4px 0 0">Where this same file is published: a repository, or a link straight to the .smod. With an address, the file is checked against it and later versions are picked up on their own. Without one, the site keeps the file itself, up to 25 MB, and a new version only arrives when you upload it here.</p>
       <p class="fileinfo only-repo" style="margin:-4px 0 0">The repository above is read for its latest release: no file to upload, and every new release is picked up on its own.</p>
-      <label class="field"><span>Made for</span><input type="text" name="min_client" placeholder="0.9.3" autocomplete="off"></label>
       <div class="field">
         <span>Banner</span>
         <div class="filewrap">
@@ -1126,10 +1111,8 @@ footer{display:flex;justify-content:space-between;gap:14px;padding:26px 0 40px;m
     }
 
     var query = new URLSearchParams();
-    query.set('name', (fields.get('name') || '').trim());
-    query.set('author', (fields.get('author') || '').trim());
-    query.set('source', (fields.get('source') || '').trim());
-    query.set('min_client', (fields.get('min_client') || '').trim());
+    var source = (fields.get('source') || '').trim();
+    if (source) query.set('source', source);
 
     btn.disabled = true;
     btn.textContent = mode === 'repo' ? 'Reading the release…' : 'Uploading…';

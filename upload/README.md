@@ -33,11 +33,13 @@ The form is at the address it prints. `wrangler dev` keeps KV on disk.
 ## Endpoints
 
 - `GET /` the form.
-- `POST /submit?name=&author=&source=&min_client=` the `.smod` itself as the
-  body, so a large package is read as a stream and never held in memory. 45 MB
-  is the cap.
-- `POST /repo?source=&name=&author=&min_client=` a repository instead of a file:
-  the latest release is read and its `.smod` is checked.
+- `POST /submit?source=` the `.smod` itself as the body, so a large package is
+  read as a stream and never held in memory. 45 MB is the cap. The name, the
+  author, the version, the license and what it is made for all come out of the
+  package; the only thing the form adds is where the file is published, and
+  that is optional.
+- `POST /repo?source=` a repository instead of a file: the latest release is
+  read and its `.smod` is checked.
 - `POST /images` the banner and screenshots, after the mod is accepted, with its
   `id` and `sha256`.
 - `GET /queue` every accepted mod, as JSON.
