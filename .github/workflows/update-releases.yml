@@ -1,15 +1,21 @@
 name: Update release links
 
-# Keeps _data/releases.json in step with each mod's latest GitHub release, so the
-# Download button on a mod page serves the .smod file itself. A mod with no
-# releases yet is left out, and its page falls back to the download: field.
-# It also writes assets/mods.json, the short list the main site reads to show
-# the mods on its home page, from the mod pages and the versions found here.
+# Keeps _data/releases.json in step with the file each mod publishes, so the
+# Download button on a mod page serves the .smod itself, and writes
+# assets/mods.json, the short list the main site reads to show the mods on its
+# home page. A mod that publishes nowhere yet is left out, and its page falls
+# back to the download: field. Mods sent through the upload form are added as
+# pages on the same run, when UPLOAD_QUEUE_URL is set in the repository
+# variables. The upload form asks for this run the moment it accepts a mod, so
+# a new one shows up in minutes; the daily run is there for the versions it
+# picks up by itself.
 
 on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [mod-upload]
   push:
     branches: [main]
     paths:
@@ -30,168 +36,16 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
-      - name: Read each mod's latest release
+      - name: Read each mod's published file
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          import pathlib
-          import re
-          import urllib.error
-          import urllib.request
-
-          API = "https://api.github.com"
-          TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
-          MODS = pathlib.Path("_mods")
-          OUT = pathlib.Path("_data/releases.json")
-          FEED = pathlib.Path("assets/mods.json")
-          CONFIG = pathlib.Path("_config.yml")
-          EXCLUDED = re.compile(r"^\s*-\s*_mods/([\w.-]+)\.md\s*$", re.M)
-          SOURCE = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)", re.I)
-          UA = "starling-mods-release-links"
-
-
-          def front_matter(path):
-              """Top-level keys of a markdown file's YAML front matter."""
-              text = path.read_text(encoding="utf-8")
-              if not text.startswith("---"):
-                  return {}
-              end = text.find("\n---", 3)
-              if end == -1:
-                  return {}
-              data = {}
-              for line in text[3:end].splitlines():
-                  if not line or line[0] in " \t#-":
-                      continue
-                  key, sep, value = line.partition(":")
-                  if not sep:
-                      continue
-                  value = value.strip()
-                  if value[:1] in ('"', "'"):
-                      value = value[1:].split(value[0], 1)[0]
-                  else:
-                      value = re.sub(r"\s+#.*$", "", value).strip()
-                  data[key.strip()] = value
-              return data
-
-
-          def get(path, auth=True):
-              headers = {"Accept": "application/vnd.github+json", "User-Agent": UA}
-              if auth and TOKEN:
-                  headers["Authorization"] = f"Bearer {TOKEN}"
-              request = urllib.request.Request(API + path, headers=headers)
-              try:
-                  with urllib.request.urlopen(request, timeout=30) as response:
-                      return json.load(response)
-              except urllib.error.HTTPError as error:
-                  if error.code == 404:
-                      return None
-                  if auth and TOKEN and error.code in (401, 403):
-                      return get(path, auth=False)
-                  raise
-
-
-          def sha256_of(url):
-              digest = hashlib.sha256()
-              request = urllib.request.Request(url, headers={"User-Agent": UA})
-              with urllib.request.urlopen(request, timeout=120) as response:
-                  for chunk in iter(lambda: response.read(65536), b""):
-                      digest.update(chunk)
-              return digest.hexdigest()
-
-
-          if not MODS.is_dir():
-              raise SystemExit(f"{MODS} not found; run this from the repository root")
-
-          entries = {}
-          pages = sorted(MODS.glob("*.md"))
-          for page in pages:
-              mod_id = page.stem
-              meta = front_matter(page)
-              match = SOURCE.match(meta.get("source", ""))
-              if not match:
-                  print(f"{mod_id}: no GitHub source, left out")
-                  continue
-              owner, repo = match.group(1), match.group(2).removesuffix(".git")
-              if get(f"/repos/{owner}/{repo}") is None:
-                  print(f"{mod_id}: {owner}/{repo} is not reachable, left out")
-                  continue
-              release = get(f"/repos/{owner}/{repo}/releases/latest")
-              if release is None:
-                  print(f"{mod_id}: {owner}/{repo} has no releases yet, left out")
-                  continue
-              assets = [a for a in release.get("assets", []) if a["name"].endswith(".smod")]
-              if not assets:
-                  print(f"{mod_id}: {release['tag_name']} carries no .smod asset, left out")
-                  continue
-              asset = assets[0]
-              tag = release["tag_name"]
-              digest = asset.get("digest") or ""
-              if digest.startswith("sha256:"):
-                  sha256 = digest.split(":", 1)[1]
-              else:
-                  sha256 = sha256_of(asset["browser_download_url"])
-              entries[mod_id] = {
-                  "name": meta.get("name") or mod_id,
-                  "version": tag.rsplit("/", 1)[-1].lstrip("vV"),
-                  "tag": tag,
-                  "asset": asset["name"],
-                  "size": asset["size"],
-                  "sha256": sha256,
-                  "published_at": release.get("published_at") or "",
-                  "download_url": asset["browser_download_url"],
-              }
-              print(f"{mod_id}: {asset['name']} from {tag}")
-
-          hidden = set(EXCLUDED.findall(CONFIG.read_text(encoding="utf-8"))) if CONFIG.exists() else set()
-          feed = []
-          for page in pages:
-              mod_id = page.stem
-              if mod_id in hidden:
-                  print(f"{mod_id}: excluded in _config.yml, left out of {FEED}")
-                  continue
-              meta = front_matter(page)
-              summary = meta.get("summary", "")
-              if summary in (">", "|"):
-                  summary = ""
-              feed.append({
-                  "id": mod_id,
-                  "name": meta.get("name") or mod_id,
-                  "summary": summary,
-                  "author": meta.get("author", ""),
-                  "icon": meta.get("icon", ""),
-                  "url": f"/mods/{mod_id}/",
-                  "version": entries.get(mod_id, {}).get("version", ""),
-              })
-          feed.sort(key=lambda mod: mod["name"].lower())
-
-          if pages and not entries:
-              raise SystemExit("no mod resolved to a release; leaving the file untouched")
-
-          OUT.parent.mkdir(parents=True, exist_ok=True)
-          text = json.dumps(entries, indent=2, sort_keys=True) + "\n"
-          current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-          if current == text:
-              print(f"{OUT} is already current")
-          else:
-              OUT.write_text(text, encoding="utf-8")
-              print(f"wrote {OUT} with {len(entries)} mod(s)")
-          FEED.parent.mkdir(parents=True, exist_ok=True)
-          feed_text = json.dumps(feed, indent=2) + "\n"
-          current_feed = FEED.read_text(encoding="utf-8") if FEED.exists() else ""
-          if current_feed == feed_text:
-              print(f"{FEED} is already current")
-          else:
-              FEED.write_text(feed_text, encoding="utf-8")
-              print(f"wrote {FEED} with {len(feed)} mod(s)")
-          PY
+          UPLOAD_QUEUE_URL: ${{ vars.UPLOAD_QUEUE_URL }}
+        run: python3 .github/scripts/index.py
 
       - name: Commit the new links
         run: |
-          git add _data/releases.json assets/mods.json
+          git add _data/releases.json assets/mods.json _mods
+          [ -d assets/mods ] && git add -A assets/mods
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
