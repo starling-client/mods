@@ -6,7 +6,8 @@
     "author": "Christianzz4603",
     "icon": "https://raw.githubusercontent.com/Christianzz4603/Auto-Lunge-/refs/heads/main/icon.png",
     "url": "/mods/auto-lunge/",
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "download": "https://github.com/Christianzz4603/Auto-Lunge-/releases/download/0.1.0/auto_lunge.smod"
   },
   {
     "id": "durability-ping",
@@ -15,7 +16,8 @@
     "author": "SkyeSlav",
     "icon": "https://raw.githubusercontent.com/SkyeSlav/durability-ping/refs/heads/main/icon.png",
     "url": "/mods/durability-ping/",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "download": "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod"
   },
   {
     "id": "e4mc-starling",
@@ -24,7 +26,8 @@
     "author": "notKRISHNA007",
     "icon": "https://raw.githubusercontent.com/notKRISHNA007/e4mc-starling/refs/heads/main/icon.png",
     "url": "/mods/e4mc-starling/",
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "download": "https://github.com/notKRISHNA007/e4mc-starling/releases/download/0.1.0/E4mc-starling.smod"
   },
   {
     "id": "letmeafk",
@@ -33,7 +36,8 @@
     "author": "SkyeSlav",
     "icon": "https://raw.githubusercontent.com/SkyeSlav/letmeafk/refs/heads/main/smod/icon.png",
     "url": "/mods/letmeafk/",
-    "version": "1.1.2"
+    "version": "1.1.2",
+    "download": "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod"
   },
   {
     "id": "letmefish",
@@ -42,7 +46,8 @@
     "author": "SkyeSlav",
     "icon": "https://raw.githubusercontent.com/SkyeSlav/letmefish/refs/heads/main/smod/icon.png",
     "url": "/mods/letmefish/",
-    "version": "1.1.2"
+    "version": "1.1.2",
+    "download": "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.smod"
   },
   {
     "id": "letmein",
@@ -51,7 +56,8 @@
     "author": "SkyeSlav",
     "icon": "https://raw.githubusercontent.com/SkyeSlav/letmein/refs/heads/main/smod/icon.png",
     "url": "/mods/letmein/",
-    "version": "1.2.2"
+    "version": "1.2.2",
+    "download": "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.smod"
   },
   {
     "id": "lively-hands",
@@ -60,7 +66,8 @@
     "author": "IsoFlare",
     "icon": "https://raw.githubusercontent.com/IsoFlare/LIVELY-HANDS-MOD/refs/heads/main/docs/logo.png",
     "url": "/mods/lively-hands/",
-    "version": "0.8.0"
+    "version": "0.8.0",
+    "download": "https://github.com/IsoFlare/LIVELY-HANDS-MOD/releases/download/V0.8.0/lively_hands-0.8.0_1.smod"
   },
   {
     "id": "locator-heads",
@@ -69,7 +76,8 @@
     "author": "SkyeSlav",
     "icon": "https://raw.githubusercontent.com/SkyeSlav/locator-heads/refs/heads/main/smod/icon.png",
     "url": "/mods/locator-heads/",
-    "version": "1.1.2"
+    "version": "1.1.2",
+    "download": "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.smod"
   },
   {
     "id": "marlowcrystal",
@@ -78,7 +86,8 @@
     "author": "notKRISHNA007",
     "icon": "https://raw.githubusercontent.com/notKRISHNA007/Marlows-crystal-optimizer-starling/refs/heads/main/icon.png",
     "url": "/mods/marlowcrystal/",
-    "version": "0.1.0"
+    "version": "0.1.0",
+    "download": "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-starling/releases/download/0.1.0/marlowcrystal.smod"
   },
   {
     "id": "odin-port",
@@ -87,7 +96,8 @@
     "author": "notKRISHNA007",
     "icon": "https://raw.githubusercontent.com/notKRISHNA007/Odin-starling/refs/heads/main/icon.png",
     "url": "/mods/odin-port/",
-    "version": "0.9.9"
+    "version": "0.9.9",
+    "download": "https://github.com/notKRISHNA007/Odin-starling/releases/download/v0.9.9/odin_port-0.9.9.smod"
   },
   {
     "id": "simple-voice-port",
@@ -96,6 +106,7 @@
     "author": "v1nx0",
     "icon": "https://raw.githubusercontent.com/v1nx0/starling-simple-voice-port/refs/heads/main/client/icon.png",
     "url": "/mods/simple-voice-port/",
-    "version": "0.4.3"
+    "version": "0.4.3",
+    "download": "https://github.com/v1nx0/starling-simple-voice-port/releases/download/v0.4.3/voicechat_client.smod"
   }
 ]
