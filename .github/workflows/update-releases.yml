@@ -3,7 +3,7 @@ name: Update release links
 # Keeps _data/releases.json in step with each mod's latest GitHub release, so the
 # Download button on a mod page serves the .smod file itself. A mod with no
 # releases yet is left out, and its page falls back to the download: field.
-# It also writes assets/mods.json, the short list the main site reads to show
+# It also writes api/v1/mods.json, the short list the main site reads to show
 # the mods on its home page, from the mod pages and the versions found here.
 
 on:
@@ -47,7 +47,7 @@ jobs:
           TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
           MODS = pathlib.Path("_mods")
           OUT = pathlib.Path("_data/releases.json")
-          FEED = pathlib.Path("assets/mods.json")
+          FEED = pathlib.Path("api/v1/mods.json")
           CONFIG = pathlib.Path("_config.yml")
           EXCLUDED = re.compile(r"^\s*-\s*_mods/([\w.-]+)\.md\s*$", re.M)
           SOURCE = re.compile(r"^https?://github\.com/([^/\s]+)/([^/\s#?]+)", re.I)
@@ -191,7 +191,7 @@ jobs:
 
       - name: Commit the new links
         run: |
-          git add _data/releases.json assets/mods.json
+          git add _data/releases.json api/v1/mods.json
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
