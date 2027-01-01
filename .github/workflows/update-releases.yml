@@ -14,6 +14,7 @@ on:
     branches: [main]
     paths:
       - "_mods/**"
+      - "_data/revoked.json"
 
 permissions:
   contents: write
@@ -200,4 +201,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "update mod release links"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # The list the Starling app reads. It comes last, with its own commit, so a problem
+      # here never holds back the links above.
+      - name: Write the signed index for the app
+        env:
+          INDEX_KEY: ${{ secrets.INDEX_KEY }}
+        run: |
+          if [ -z "$INDEX_KEY" ]; then
+            echo "No INDEX_KEY secret yet: nothing to sign with."
+            exit 0
+          fi
+          sudo apt-get install -y -q minisign python3-yaml
+          /usr/bin/python3 scripts/signed_index.py
+          git add -A v1 _data/index_ids.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update signed mod index"
           git push origin "HEAD:${GITHUB_REF_NAME}"

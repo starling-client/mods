@@ -20,6 +20,18 @@ Search the [Sunrise Registry](https://playsunrise.net/mods) first
 
 If it isn't there, open a mod request issue or request mod on our official form: [Request Mod](https://starling.vasys.ru/req-mods)
 
+## App index
+
+`v1/index.signed` is the list the Starling app reads. The same workflow writes it with `scripts/signed_index.py`, from the mod pages and the released `.smod` files
+
+It only runs once the repository has an `INDEX_KEY` secret:
+
+1. Make a key with [minisign](https://jedisct1.github.io/minisign/): `minisign -G -E -W -s index.key -p index.pub` (leave `-E` out on versions before 2)
+2. Save the whole content of `index.key` as a repository secret named `INDEX_KEY`, and keep a copy somewhere safe. The app has the public key built in, so a lost key means an app update
+3. Run the **Update release links** workflow
+
+Don't edit `_data/index_ids.json` by hand: it holds each mod's permanent ID
+
 ## Run locally
 
 You need **Ruby** and **Bundler** to run this site
