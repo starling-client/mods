@@ -165,6 +165,7 @@ jobs:
                   "icon": meta.get("icon", ""),
                   "url": f"/mods/{mod_id}/",
                   "version": entries.get(mod_id, {}).get("version", ""),
+                  "download": entries.get(mod_id, {}).get("download_url", ""),
               })
           feed.sort(key=lambda mod: mod["name"].lower())
 
