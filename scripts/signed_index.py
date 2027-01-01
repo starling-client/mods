@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write v1/index.signed, the mod list the Starling app reads, from the mod pages.
+"""Write v2/index.signed, the mod list the Starling app reads, from the mod pages.
 
 Run it from the repository root after _data/releases.json was refreshed:
 
@@ -35,7 +35,7 @@ PAGES = pathlib.Path("_mods")
 RELEASES = pathlib.Path("_data/releases.json")
 IDS = pathlib.Path("_data/index_ids.json")
 REVOKED = pathlib.Path("_data/revoked.json")
-OUT = pathlib.Path("v1")
+OUT = pathlib.Path("v2")
 SIGNED = OUT / "index.signed"
 PUBLIC = OUT / "index-key.pub"
 MAX_SMOD = 64 * 1024 * 1024
