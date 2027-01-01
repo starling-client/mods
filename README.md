@@ -22,7 +22,7 @@ If it isn't there, open a mod request issue or request mod on our official form:
 
 ## App index
 
-`v2/index.signed` is the list the Starling app reads. The same workflow writes it with `scripts/signed_index.py`, from the mod pages and the released `.smod` files
+`api/signed/v2/index.signed` is the list the Starling app reads. The same workflow writes it with `scripts/signed_index.py`, from the mod pages and the released `.smod` files
 
 It only runs once the repository has an `INDEX_KEY` secret:
 

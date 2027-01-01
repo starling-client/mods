@@ -35,7 +35,7 @@ PAGES = pathlib.Path("_mods")
 RELEASES = pathlib.Path("_data/releases.json")
 IDS = pathlib.Path("_data/index_ids.json")
 REVOKED = pathlib.Path("_data/revoked.json")
-OUT = pathlib.Path("v2")
+OUT = pathlib.Path("api/signed/v2")
 SIGNED = OUT / "index.signed"
 PUBLIC = OUT / "index-key.pub"
 MAX_SMOD = 64 * 1024 * 1024
@@ -206,7 +206,7 @@ def main():
     if PUBLIC.exists() and PUBLIC.read_bytes().split(b"\n")[1] != public.split(b"\n")[1]:
         raise SystemExit(f"INDEX_KEY is not the key in {PUBLIC}: the app would refuse the list")
     IDS.write_text(json.dumps(ids, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_bytes(public)
     SIGNED.write_bytes(signed)
     print(f"wrote {SIGNED} with {len(projects)} mod(s)")

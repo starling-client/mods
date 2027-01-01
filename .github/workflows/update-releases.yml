@@ -215,7 +215,7 @@ jobs:
           fi
           sudo apt-get install -y -q minisign python3-yaml
           /usr/bin/python3 scripts/signed_index.py
-          git add -A v2 _data/index_ids.json
+          git add -A api/signed/v2 _data/index_ids.json
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0
