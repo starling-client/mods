@@ -1,0 +1,449 @@
+untrusted comment: signature from minisign secret key
+RURZ4VgkF4efshMdMyZMOyEVOobXYpyTpcRzoVUEMYXa/evbqHxDkBzfOJm2UH1mFzSKCc3OF+eSXqSN4Dzs0t7TQQyewY+kDwM=
+trusted comment: Starling mod index
+oufpIkPNs4+bECepcNf9TsOs7L8GEjWX0cXeBQiMsNnEuXQ6HXLfcwkl7C4ENKbopJZTZArkbnws1krLR0ZLCg==
+{
+ "schema": 2,
+ "serial": 1798850190,
+ "generated": "2027-01-02T00:36:30Z",
+ "projects": [
+  {
+   "id": "YUGwvyLi",
+   "slug": "auto-lunge",
+   "mod": "auto_lunge",
+   "kind": "native-mod",
+   "name": "Auto Lunge",
+   "summary": "Lunge with your spear more often using same-tick attribute swapping.",
+   "description": "Client-side attribute swapping: jabs your Lunge spear from a faster item so it recharges quickly, then swaps back.\n\nA client-side mod for Starling that does the **lunge swap** for you.\n\nPress attack/break and it switches to your Lunge spear, jabs, and swaps straight back to your item, skipping most of the spear's cooldown.",
+   "authors": [
+    "Christianzz4603"
+   ],
+   "owners": [
+    "Christianzz4603"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/Christianzz4603/Auto-Lunge-",
+   "icon": "pages/YUGwvyLi/9c96dc525f7fd1908fcebf947c5af4a55e80d62cbc7206729d6498ad93c48cbb.png",
+   "screenshots": [],
+   "categories": [],
+   "repository": {
+    "name": "Christianzz4603/Auto-Lunge-"
+   },
+   "releases": [
+    {
+     "version": "0.1.0",
+     "published": "2026-12-26",
+     "file": {
+      "url": "https://github.com/Christianzz4603/Auto-Lunge-/releases/download/0.1.0/auto_lunge.smod",
+      "size": 8527,
+      "sha256": "280d619eb8d3303fa9179448829f2c9d77c5bcc07a5b9dd92e0ed11fa88f66a4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "xJ2Za1XW",
+   "slug": "durability-ping",
+   "mod": "durability_ping",
+   "kind": "native-mod",
+   "name": "Durability Ping",
+   "summary": "Durability warnings for Sunrise and Starling: a red action-bar notice and a double ping before your gear breaks.",
+   "description": "Warns you before a tool, weapon, or armor piece breaks, with a red action-bar notice and a double ping sound, so gear does not silently snap mid-fight.\n\nDurability warnings. When a held item or armor piece gets close to breaking, you get a red action-bar notice and a double ping, in time to swap it out.\n\nBuilt for Sunrise; also runs on Starling, which is built on Sunrise. Also in the Sunrise Registry.",
+   "authors": [
+    "SkyeSlav"
+   ],
+   "owners": [
+    "SkyeSlav"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/SkyeSlav/durability-ping",
+   "icon": "pages/xJ2Za1XW/ab799f860c3e9356b4620dc6dffcaf2b3b3abeed5f5770fc0e358c3816cd8599.png",
+   "screenshots": [
+    {
+     "path": "pages/xJ2Za1XW/0a8ef691253b038bbc119258130097a0749e2b12e639afbc52d1fa26abe67ea0.jpg",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "SkyeSlav/durability-ping"
+   },
+   "releases": [
+    {
+     "version": "1.0.0",
+     "published": "2026-12-17",
+     "file": {
+      "url": "https://github.com/SkyeSlav/durability-ping/releases/download/v1.0.0/durability_ping-1.0.0.smod",
+      "size": 602737,
+      "sha256": "015b3e227acef8f910956f300129462736061a05e2df0e0b719e33e14f6d9cd6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "80Q3tfh4",
+   "slug": "e4mc-starling",
+   "mod": "e4mc_starling",
+   "kind": "native-mod",
+   "name": "E4mc",
+   "summary": "Open a LAN world to the internet through an e4mc relay.",
+   "description": "Open your LAN world to friends anywhere in Starling. No port forwarding, no server to rent. An unofficial Rust port of e4mc.\n\nOpen your world to LAN in Starling, and friends can join from anywhere. No port forwarding, no server to rent.\n\nThis is an unofficial [Starling](https://github.com/starling-client/starling) port of [e4mc](https://modrinth.com/project/qANg5Jrr) by Skye.\n\nOnly the host needs the mod.",
+   "authors": [
+    "notKRISHNA007"
+   ],
+   "owners": [
+    "notKRISHNA007"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/notKRISHNA007/e4mc-starling",
+   "icon": "pages/80Q3tfh4/5d1581992cd146404d949954c614a820b183c018330a02f185bb408b26512aad.png",
+   "screenshots": [],
+   "categories": [],
+   "repository": {
+    "name": "notKRISHNA007/e4mc-starling"
+   },
+   "releases": [
+    {
+     "version": "0.1.0",
+     "published": "2026-12-30",
+     "file": {
+      "url": "https://github.com/notKRISHNA007/e4mc-starling/releases/download/0.1.0/E4mc-starling.smod",
+      "size": 1816568,
+      "sha256": "f3de94b8972ab877021d8482d85ae85fa25401dc1bb7b2a9da5a2f597276e316"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pk5kkZu8",
+   "slug": "letmeafk",
+   "mod": "letmeafk",
+   "kind": "native-mod",
+   "name": "LetMeAFK",
+   "summary": "Keeps you from going AFK on Starling, with timed actions and auto-logout.",
+   "description": "Keeps you from going AFK: timed jumps, sneak, swing, punch, use, a WASD walk cycle, camera moves, spin, auto-eat, hotbar shuffling, offhand swaps, inventory opens, chat messages, auto-commands, auto-disconnect, disconnect on damage and auto-logout. Many servers forbid AFK automation — check the rules first.\n\nKeeps you from going AFK. Toggle it with `/lmafk` or F8 and it moves, jumps, sneaks, swings, punches and uses the held item on timers, walks a WASD cycle, turns the camera, swaps the hotbar and offhand, opens the inventory, eats when hungry, chats on a schedule or sends a small command instead, and logs out after a set time.\n\nIt can disconnect you when a non-ignored player comes within your set radius, or the moment you take damage, if those are on. It warns in chat at 80% of the logout timer, then logs out at 100%. The `[AFK] mm:ss` HUD timer shows how long you have been AFK.\n\nCommands: `/lmafk` and `/letmeafk`. All 41 settings are on the settings page, grouped into eight clusters: Actions, Camera, Timing, Eating, Items, Chat, Safety and Display. Chat lines carry an amber bold `[LetMeAFK]` tag and a moon-grey message. AFK automation is against the rules on many servers — check each server's rules before you turn it on. Built for Sunrise; also runs on Starling, which is built on Sunrise.",
+   "authors": [
+    "SkyeSlav"
+   ],
+   "owners": [
+    "SkyeSlav"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/SkyeSlav/letmeafk",
+   "icon": "pages/pk5kkZu8/92a1ed3752049dfca14341ff11392c9438367a63670e2f48f8bcd44748f911f4.png",
+   "screenshots": [
+    {
+     "path": "pages/pk5kkZu8/74e9ecc55a64ad3f7eebaa06058ee6bc164baf2705945d99816d5101dfe78af2.jpg",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "SkyeSlav/letmeafk"
+   },
+   "releases": [
+    {
+     "version": "1.1.2",
+     "published": "2026-12-07",
+     "file": {
+      "url": "https://github.com/SkyeSlav/letmeafk/releases/download/letmeafk/v1.1.2/letmeafk-1.1.2.smod",
+      "size": 48736,
+      "sha256": "9790672621edfc9a1d8eb3d4bb02b285a55f27b76b5dcb13a80627ef3718ed74"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c64bixOy",
+   "slug": "letmefish",
+   "mod": "auto_fishing",
+   "kind": "native-mod",
+   "name": "LetMeFish",
+   "summary": "Auto fishing for Starling: reels in on the bite and casts again.",
+   "description": "Watches your fishing bobber, reels in the moment a fish bites, and casts again so you can keep fishing hands free.\n\nAuto fishing. Cast once and LetMeFish reels in on the bite and casts again, over and over.\n\nBuilt for Sunrise; also runs on Starling, which is built on Sunrise. Also in the Sunrise Registry.",
+   "authors": [
+    "SkyeSlav"
+   ],
+   "owners": [
+    "SkyeSlav"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/SkyeSlav/letmefish",
+   "icon": "pages/c64bixOy/08f6cac47ddcca010d300146332edc88799099577fb6f65790c3e609e24ae9d0.png",
+   "screenshots": [
+    {
+     "path": "pages/c64bixOy/89376f62c63c5d35c92d1926c95bcc3259612e666d6d7692b907a3280d3ffb3a.jpg",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "SkyeSlav/letmefish"
+   },
+   "releases": [
+    {
+     "version": "1.1.2",
+     "published": "2026-12-07",
+     "file": {
+      "url": "https://github.com/SkyeSlav/letmefish/releases/download/auto_fishing/v1.1.2/auto_fishing-1.1.2.smod",
+      "size": 39536,
+      "sha256": "aed352b0f2639fa430194fdbd7ce87e1e57d6157b51c21f39138441aea00e3fc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RN0Sk2w4",
+   "slug": "letmein",
+   "mod": "autologin",
+   "kind": "native-mod",
+   "name": "LetMeIn",
+   "summary": "Auto Login and Auto Register for Starling: logs you in on join and registers you when no password is saved.",
+   "description": "Logs you in automatically when you join a server that asks for a password, and registers you first when no password is saved for that server yet. Passwords are stored per server on your device.\n\nAuto Login and Auto Register. When a server asks you to log in, LetMeIn sends your saved password for that server. When no password is saved yet, it registers you and saves the password for next time.\n\nBuilt for Sunrise; also runs on Starling, which is built on Sunrise. Also in the Sunrise Registry.",
+   "authors": [
+    "SkyeSlav"
+   ],
+   "owners": [
+    "SkyeSlav"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/SkyeSlav/letmein",
+   "icon": "pages/RN0Sk2w4/94387038c54aee5a7f50653ff95b6f11d9801941c8ed6a7687bdd83a0347637b.png",
+   "screenshots": [
+    {
+     "path": "pages/RN0Sk2w4/3b015cac8b5b0569e71689d6a804b7c065e0b42af9a176daf9eaa0f9c7a6a7f1.jpg",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "SkyeSlav/letmein"
+   },
+   "releases": [
+    {
+     "version": "1.2.2",
+     "published": "2026-12-07",
+     "file": {
+      "url": "https://github.com/SkyeSlav/letmein/releases/download/autologin/v1.2.2/autologin-1.2.2.smod",
+      "size": 32098,
+      "sha256": "820c1af9b7325cab6e2b645b674986b657435decfcce7059abf17c7e022378fa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "PpTzFnb5",
+   "slug": "lively-hands",
+   "mod": "lively_hands",
+   "kind": "native-mod",
+   "name": "Lively Hands",
+   "summary": "Visible, animated first-person hands. An original mod, not a port.",
+   "description": "Animated first and third-person hand and item animations for Starling. Customize hand placement and size, with distinct motion for items and actions.\n\nLively Hands gives first-person hands and held items expressive animations for punches, attacks, tools, item use, and movement.\n\nSwords, spears, tridents, shields, bows, and everyday items each have their own handling and motion.\n\nThird-person animations let other players see movement and item actions, too.\n\nThis is a client-side visual mod: it does not change reach, speed, or damage.",
+   "authors": [
+    "IsoFlare"
+   ],
+   "owners": [
+    "IsoFlare"
+   ],
+   "license": "Custom",
+   "source": "https://github.com/IsoFlare/LIVELY-HANDS-MOD",
+   "icon": "pages/PpTzFnb5/c5ade26a5c9ed88f4689feb31785dc9f316cfdba841f1b1f0947061f8195bc0d.png",
+   "screenshots": [],
+   "categories": [],
+   "repository": {
+    "name": "IsoFlare/LIVELY-HANDS-MOD"
+   },
+   "releases": [
+    {
+     "version": "0.8.0",
+     "published": "2026-12-28",
+     "file": {
+      "url": "https://github.com/IsoFlare/LIVELY-HANDS-MOD/releases/download/V0.8.0/lively_hands-0.8.0_1.smod",
+      "size": 233531,
+      "sha256": "24a0521882b7254338a519f8caacaa7c7232f007f582c8732ac547b38c23069f"
+     }
+    }
+   ]
+  },
+  {
+   "id": "L0WE6qVM",
+   "slug": "locator-heads",
+   "mod": "locator_heads",
+   "kind": "native-mod",
+   "name": "Locator Heads",
+   "summary": "Player heads on the locator bar for Starling.",
+   "description": "Shows each player's head on the locator bar instead of a plain marker, so you can tell who is where at a glance.\n\nPlayer heads on the locator bar. Each marker becomes that player's head, skin and all, so teammates and strangers are easy to tell apart.\n\nBuilt for Sunrise; also runs on Starling, which is built on Sunrise. Also in the Sunrise Registry.",
+   "authors": [
+    "SkyeSlav"
+   ],
+   "owners": [
+    "SkyeSlav"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/SkyeSlav/locator-heads",
+   "icon": "pages/L0WE6qVM/73e345b5caf3dbff5e3aacc00bb4b5be2504b720398eef28406e1f176f66db12.png",
+   "screenshots": [
+    {
+     "path": "pages/L0WE6qVM/08aaf57dc18ca8f5e4c64357041a0b6c320d1a0a06e1d843aaa5744f24acad32.jpg",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "SkyeSlav/locator-heads"
+   },
+   "releases": [
+    {
+     "version": "1.1.2",
+     "published": "2026-12-07",
+     "file": {
+      "url": "https://github.com/SkyeSlav/locator-heads/releases/download/locator_heads/v1.1.2/locator_heads-1.1.2.smod",
+      "size": 39164,
+      "sha256": "a0d41eaf4c46081d1909be2ef93c087f745437b8d1027ef007701c3a41ab469e"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DtrVWenP",
+   "slug": "marlowcrystal",
+   "mod": "marlowcrystal",
+   "kind": "native-mod",
+   "name": "Marlow's Crystal Optimizer",
+   "summary": "Optimization that fixes waiting on the server after crystal break.",
+   "description": "Marlow's Crystal Optimizer for Starling: end crystals disappear the moment you hit them, so you can place the next one right away.\n\nAn end crystal you hit normally stays in your way until the server answers. With this mod it disappears from your screen the moment you hit it, so you can aim and place past it right away.\n\n- You can hit a crystal and place the next one in the same tick\n- Quick hits go to the next crystal behind, also several in one tick\n- A crystal is hidden only if your hit would really break it\n- If the server rejects the hit, the crystal shows again after at most 30 ticks (1.5 seconds)\n\nIt is client-side: the server doesn't need the mod. Like the original, it tells the server that you use it, and a server can turn it off for its players. Check the rules of the server you play on.",
+   "authors": [
+    "notKRISHNA007"
+   ],
+   "owners": [
+    "notKRISHNA007"
+   ],
+   "license": "MIT",
+   "source": "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-starling",
+   "icon": "pages/DtrVWenP/52fd16fb6343878f8babae16914b2fb1c2cf6235239174eba827ced31e543c1e.png",
+   "screenshots": [],
+   "categories": [],
+   "repository": {
+    "name": "notKRISHNA007/Marlows-crystal-optimizer-starling"
+   },
+   "releases": [
+    {
+     "version": "0.1.0",
+     "published": "2026-12-30",
+     "file": {
+      "url": "https://github.com/notKRISHNA007/Marlows-crystal-optimizer-starling/releases/download/0.1.0/marlowcrystal.smod",
+      "size": 118321,
+      "sha256": "af4fb836ebef68cad8974558df9f397c915df01144c8bac82913e8ad0f49de7b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nwiXDCRY",
+   "slug": "odin-port",
+   "mod": "odin_port",
+   "kind": "native-mod",
+   "name": "Odin Port",
+   "summary": "Client-side Hypixel SkyBlock HUD, ported from Odin.",
+   "description": "Client-side Hypixel SkyBlock HUD and dungeon helper for Starling, ported from Odin. Every feature is a switch.\n\nOdin Port is a client-side HUD and dungeon helper for Hypixel SkyBlock.\n\nIt is for dungeon and Kuudra players who want timers, boxes, splits and puzzle hints on their phone screen.\n\nThe main parts are a movable HUD with vitals and a dungeon map, puzzle and boss helpers, dungeon splits and best times, Kuudra helpers, waypoints, and party messages and commands.\n\nThe solvers only show the answer; the clicking stays yours, though wrong-click blocking can change a tap.\n\nEvery feature is a switch in the menu, opened with `/odin`, and Low-risk mode turns the riskiest ones off together.",
+   "authors": [
+    "notKRISHNA007"
+   ],
+   "owners": [
+    "notKRISHNA007"
+   ],
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/notKRISHNA007/Odin-starling",
+   "icon": "pages/nwiXDCRY/bbd0e9cd13c2c2a67666a18ecb7186f12e869f8d9e2c308d848c10b2205ab1ee.png",
+   "screenshots": [
+    {
+     "path": "pages/nwiXDCRY/2dd31f28acd5bf173208d2f78567d684b47415c1a9a2457a17bc407e3988ae11.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/nwiXDCRY/bb3f95756ae38a5cb493cb4ca9af70ef62372a79e2d078d8331f9994e7b83636.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/nwiXDCRY/ccd0685d3b62307109ace3d26d761d3ffe35acea873a613089ab9674ced72e13.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/nwiXDCRY/ab3641e003b430de7c3fc57efdc43af76d80f75806d1aa9d137d94e7522812e5.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/nwiXDCRY/89fccdf153f1c8970f03d11d470de54874644b185517914904d0f780603618a5.png",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "notKRISHNA007/Odin-starling"
+   },
+   "releases": [
+    {
+     "version": "0.9.9",
+     "published": "2026-12-29",
+     "file": {
+      "url": "https://github.com/notKRISHNA007/Odin-starling/releases/download/v0.9.9/odin_port-0.9.9.smod",
+      "size": 414553,
+      "sha256": "2ea9018827876dd2e7217cc0182e0cb078544a9c5dafa6ed04e12bc664ccd062"
+     }
+    }
+   ]
+  },
+  {
+   "id": "jI7ytqno",
+   "slug": "simple-voice-port",
+   "mod": "voicechat_client",
+   "kind": "native-mod",
+   "name": "Simple Voice Port",
+   "summary": "Voice chat for Starling: talk to players near you on servers with Simple Voice Chat 2.4 to 2.7.",
+   "description": "Unofficial voice chat client for Starling. Joins servers that run Simple Voice Chat 2.4 to 2.7, with a push to talk button on the screen, groups, volume for each player and noise suppression.\n\nTalk to players near you on servers that run Simple Voice Chat. The mod finds out by itself which version (2.4 to 2.7) the server uses.\n\n- Push to talk with a button on the screen, or voice activation\n- Groups, with or without a password\n- Volume for each player, noise suppression, automatic microphone gain and 3D sound\n- Screen buttons you can move, resize or hide\n- Recording to MP3, when the server allows it\n\n**Install:** import `voicechat_client.smod` in Starling under Mods, turn it on, press Compile and restart. It asks for the microphone the first time you join a server with voice chat. Your voice goes only to the voice server of the Minecraft server you are on.\n\nTo use voice in your own LAN world or on your own Sunrise server, also get `voicechat_server_lan.smod` from the same release.\n\nThis is an unofficial port. It isn't made or supported by the author of Simple Voice Chat.",
+   "authors": [
+    "v1nx0"
+   ],
+   "owners": [
+    "v1nx0"
+   ],
+   "license": "MIT AND BSD-3-Clause AND Apache-2.0",
+   "source": "https://github.com/v1nx0/starling-simple-voice-port",
+   "icon": "pages/jI7ytqno/6a3c6fadd98b2a5a5984accf45c967bbf80db7e5b89afc6da89e9a2c1a397192.png",
+   "screenshots": [
+    {
+     "path": "pages/jI7ytqno/f0846391d076462cfdf161104715f0b58b718065c9464291938fb384ff8c7fe6.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/jI7ytqno/14b3fb4e2d036c1384a6f4fb18382129588a91dc422263ed9e380ad85bd21573.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/jI7ytqno/450c7c2128dd2e25cddaaee53d999620b34c5387b6f1d9c818d94c5c5a4fa883.png",
+     "caption": ""
+    },
+    {
+     "path": "pages/jI7ytqno/e36daacaa8d40180d3703b28fe8098c29a55264733338101c73f2d5f631162d3.png",
+     "caption": ""
+    }
+   ],
+   "categories": [],
+   "repository": {
+    "name": "v1nx0/starling-simple-voice-port"
+   },
+   "releases": [
+    {
+     "version": "0.4.4",
+     "published": "2026-12-28",
+     "file": {
+      "url": "https://github.com/v1nx0/starling-simple-voice-port/releases/download/v0.4.3/voicechat_client.smod",
+      "size": 1430237,
+      "sha256": "6f8b6ad38c49807671ad600196fd611bda71533a4fee48590ce447b1ec93c00f"
+     }
+    }
+   ]
+  }
+ ],
+ "revoked": []
+}
